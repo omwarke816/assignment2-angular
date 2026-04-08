@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlassAdmin — Register New User</title>
+  <meta name="description" content="User registration form with glassmorphism design, real-time validation, and AJAX submission." />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+  <!-- Custom Styles -->
+  <link href="style.css" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════ Page ═══════ -->
+  <div class="page-center">
+    <div class="glass-form-container glass fade-in-up" id="registerCard">
+
+      <!-- Header -->
+      <div class="text-center mb-4">
+        <div style="
+          width:56px;height:56px;margin:0 auto 16px;
+          background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary));
+          border-radius:16px;display:flex;align-items:center;justify-content:center;
+          font-size:1.4rem;box-shadow:var(--glow-purple);
+        ">
+          <i class="fa-solid fa-user-plus"></i>
+        </div>
+        <h1 style="font-size:1.5rem;font-weight:800;margin-bottom:4px">Create Account</h1>
+        <p style="color:var(--text-secondary);font-size:0.88rem;margin:0">
+          Join our platform today
+        </p>
+      </div>
+
+      <!-- Navigation -->
+      <div class="page-nav justify-content-center mb-4">
+        <a href="index.html"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+        <a href="register.html" class="active"><i class="fa-solid fa-user-plus"></i> Register</a>
+        <a href="users.html"><i class="fa-solid fa-users"></i> Users</a>
+      </div>
+
+      <!-- Registration Form -->
+      <form id="registerForm" novalidate autocomplete="off">
+
+        <!-- Name -->
+        <div class="form-floating-glass">
+          <input type="text" id="regName" placeholder="Name" required />
+          <i class="fa-solid fa-user input-icon"></i>
+          <label for="regName">Full Name</label>
+          <div class="validation-msg"></div>
+        </div>
+
+        <!-- Email -->
+        <div class="form-floating-glass">
+          <input type="email" id="regEmail" placeholder="Email" required />
+          <i class="fa-solid fa-envelope input-icon"></i>
+          <label for="regEmail">Email Address</label>
+          <div class="validation-msg"></div>
+        </div>
+
+        <!-- Password -->
+        <div class="form-floating-glass">
+          <input type="password" id="regPassword" placeholder="Password" required />
+          <i class="fa-solid fa-lock input-icon"></i>
+          <label for="regPassword">Password</label>
+          <button type="button" class="password-toggle" id="togglePassword" aria-label="Toggle password visibility">
+            <i class="fa-solid fa-eye"></i>
+          </button>
+          <div class="validation-msg"></div>
+        </div>
+
+        <!-- Phone -->
+        <div class="form-floating-glass">
+          <input type="tel" id="regPhone" placeholder="Phone" required />
+          <i class="fa-solid fa-phone input-icon"></i>
+          <label for="regPhone">Phone Number</label>
+          <div class="validation-msg"></div>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn-glass w-100 mt-2" id="submitBtn">
+          <i class="fa-solid fa-paper-plane"></i>&ensp;Register
+        </button>
+
+      </form>
+
+      <!-- Footer -->
+      <div class="text-center mt-4" style="font-size:0.8rem;color:var(--text-muted)">
+        Already have users?
+        <a href="users.html" style="color:var(--accent-primary);text-decoration:none;font-weight:600">View Users →</a>
+      </div>
+
+      <!-- Theme toggle -->
+      <div class="d-flex align-items-center justify-content-center gap-2 mt-4">
+        <i class="fa-solid fa-moon" style="font-size:0.75rem;color:var(--text-muted)"></i>
+        <button class="theme-toggle" id="themeToggleForm" aria-label="Toggle theme"></button>
+        <i class="fa-solid fa-sun" style="font-size:0.75rem;color:var(--text-muted)"></i>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast container (created by JS if missing) -->
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

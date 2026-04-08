@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlassAdmin — E-Commerce Dashboard</title>
+  <meta name="description" content="A modern glassmorphism e-commerce admin dashboard with real-time statistics, orders tracking, and product insights." />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+  <!-- Custom Styles -->
+  <link href="style.css" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════ Sidebar Overlay (mobile) ═══════ -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ═══════ Sidebar ═══════ -->
+  <aside class="sidebar" id="sidebar">
+
+    <!-- Brand -->
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="fa-solid fa-gem"></i></div>
+      <h5>GlassAdmin</h5>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sidebar-nav">
+      <ul class="list-unstyled mb-0">
+        <li class="nav-item">
+          <a href="index.html" class="nav-link active" id="nav-dashboard">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link" id="nav-orders">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span>Orders</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link" id="nav-products">
+            <i class="fa-solid fa-box-open"></i>
+            <span>Products</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="users.html" class="nav-link" id="nav-customers">
+            <i class="fa-solid fa-users"></i>
+            <span>Customers</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link" id="nav-reports">
+            <i class="fa-solid fa-chart-bar"></i>
+            <span>Reports</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link" id="nav-settings">
+            <i class="fa-solid fa-gear"></i>
+            <span>Settings</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="divider"></div>
+
+      <ul class="list-unstyled mb-0">
+        <li class="nav-item">
+          <a href="register.html" class="nav-link" id="nav-register">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Register User</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Footer -->
+    <div class="sidebar-footer">
+      <div class="d-flex align-items-center justify-content-between">
+        <span style="font-size:0.78rem;color:var(--text-muted)">Theme</span>
+        <button class="theme-toggle" id="themeToggleSidebar" aria-label="Toggle theme"></button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ═══════ Top Navbar ═══════ -->
+  <header class="top-navbar">
+    <div class="d-flex align-items-center gap-3">
+      <button class="menu-toggle" id="menuToggle" aria-label="Open sidebar">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div class="navbar-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search orders, products…" id="navSearchInput" />
+      </div>
+    </div>
+
+    <div class="navbar-actions">
+      <button class="action-btn" id="btnNotifications" aria-label="Notifications">
+        <i class="fa-solid fa-bell"></i>
+        <span class="badge-dot pulse"></span>
+      </button>
+      <button class="action-btn theme-toggle d-none d-lg-flex" id="themeToggleNavbar" aria-label="Toggle theme" style="width:44px;height:24px;border-radius:12px"></button>
+      <div class="profile-dropdown" id="profileDropdown">
+        <div class="avatar">AK</div>
+        <div class="profile-info">
+          <span class="name">Alex Knight</span>
+          <span class="role">Admin</span>
+        </div>
+        <i class="fa-solid fa-chevron-down" style="font-size:0.65rem;color:var(--text-muted);margin-left:4px"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════ Main Content ═══════ -->
+  <main class="main-content">
+
+    <!-- Page Header -->
+    <section class="page-header fade-in-up">
+      <h2>Dashboard Overview</h2>
+      <p>Welcome back, Alex. Here's what's happening today.</p>
+    </section>
+
+    <!-- ── Stat Cards ── -->
+    <div class="row g-4 mb-4">
+
+      <!-- Total Orders -->
+      <div class="col-xl-3 col-md-6">
+        <div class="stat-card purple fade-in-up delay-1" id="cardTotalOrders">
+          <div class="card-header-row">
+            <div class="stat-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+            <span class="stat-trend up"><i class="fa-solid fa-arrow-up"></i> 12%</span>
+          </div>
+          <div class="stat-value" data-count="2845">0</div>
+          <div class="stat-label">Total Orders</div>
+        </div>
+      </div>
+
+      <!-- Total Revenue -->
+      <div class="col-xl-3 col-md-6">
+        <div class="stat-card cyan fade-in-up delay-2" id="cardTotalRevenue">
+          <div class="card-header-row">
+            <div class="stat-icon"><i class="fa-solid fa-dollar-sign"></i></div>
+            <span class="stat-trend up"><i class="fa-solid fa-arrow-up"></i> 8.3%</span>
+          </div>
+          <div class="stat-value" data-count="96420" data-prefix="$">$0</div>
+          <div class="stat-label">Total Revenue</div>
+        </div>
+      </div>
+
+      <!-- Total Customers -->
+      <div class="col-xl-3 col-md-6">
+        <div class="stat-card green fade-in-up delay-3" id="cardTotalCustomers">
+          <div class="card-header-row">
+            <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+            <span class="stat-trend up"><i class="fa-solid fa-arrow-up"></i> 5.1%</span>
+          </div>
+          <div class="stat-value" data-count="1248">0</div>
+          <div class="stat-label">Total Customers</div>
+        </div>
+      </div>
+
+      <!-- Total Products -->
+      <div class="col-xl-3 col-md-6">
+        <div class="stat-card amber fade-in-up delay-4" id="cardTotalProducts">
+          <div class="card-header-row">
+            <div class="stat-icon"><i class="fa-solid fa-box-open"></i></div>
+            <span class="stat-trend down"><i class="fa-solid fa-arrow-down"></i> 2.4%</span>
+          </div>
+          <div class="stat-value" data-count="384">0</div>
+          <div class="stat-label">Total Products</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── Charts & Analytics Row ── -->
+    <div class="row g-4 mb-4">
+
+      <!-- Revenue Chart -->
+      <div class="col-lg-8">
+        <div class="glass-panel fade-in-up delay-3" id="panelRevenueChart">
+          <div class="panel-title">
+            <i class="fa-solid fa-chart-line" style="color:var(--accent-secondary)"></i>
+            Revenue Overview
+          </div>
+          <div class="mini-chart" id="revenueChart"></div>
+          <div class="d-flex justify-content-between mt-2" style="font-size:0.72rem;color:var(--text-muted)">
+            <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
+            <span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="col-lg-4">
+        <div class="glass-panel fade-in-up delay-4" id="panelQuickStats" style="height:100%">
+          <div class="panel-title">
+            <i class="fa-solid fa-bolt" style="color:var(--accent-warning)"></i>
+            Quick Stats
+          </div>
+
+          <div class="mb-3">
+            <div class="d-flex justify-content-between mb-1" style="font-size:0.82rem">
+              <span class="text-secondary">Conversion Rate</span>
+              <span style="font-weight:600">3.6%</span>
+            </div>
+            <div style="height:6px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden">
+              <div style="width:36%;height:100%;background:linear-gradient(90deg,var(--accent-primary),#a855f7);border-radius:3px;transition:width 1s"></div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <div class="d-flex justify-content-between mb-1" style="font-size:0.82rem">
+              <span class="text-secondary">Avg. Order Value</span>
+              <span style="font-weight:600">$72.40</span>
+            </div>
+            <div style="height:6px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden">
+              <div style="width:58%;height:100%;background:linear-gradient(90deg,var(--accent-secondary),#22d3ee);border-radius:3px;transition:width 1s"></div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <div class="d-flex justify-content-between mb-1" style="font-size:0.82rem">
+              <span class="text-secondary">Customer Retention</span>
+              <span style="font-weight:600">68%</span>
+            </div>
+            <div style="height:6px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden">
+              <div style="width:68%;height:100%;background:linear-gradient(90deg,var(--accent-success),#34d399);border-radius:3px;transition:width 1s"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="d-flex justify-content-between mb-1" style="font-size:0.82rem">
+              <span class="text-secondary">Refund Rate</span>
+              <span style="font-weight:600">1.8%</span>
+            </div>
+            <div style="height:6px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden">
+              <div style="width:18%;height:100%;background:linear-gradient(90deg,var(--accent-warning),#fbbf24);border-radius:3px;transition:width 1s"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── Orders & Products Row ── -->
+    <div class="row g-4">
+
+      <!-- Recent Orders -->
+      <div class="col-lg-8">
+        <div class="glass-panel fade-in-up delay-5" id="panelRecentOrders">
+          <div class="panel-title">
+            <i class="fa-solid fa-clock-rotate-left" style="color:var(--accent-info)"></i>
+            Recent Orders
+          </div>
+          <div style="overflow-x:auto">
+            <table class="glass-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Product</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight:600">#ORD-7829</td>
+                  <td>Sarah Connor</td>
+                  <td>Wireless Headphones</td>
+                  <td>$129.00</td>
+                  <td><span class="status-badge delivered">Delivered</span></td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600">#ORD-7828</td>
+                  <td>James Wilson</td>
+                  <td>Smart Watch Pro</td>
+                  <td>$349.99</td>
+                  <td><span class="status-badge processing">Processing</span></td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600">#ORD-7827</td>
+                  <td>Emily Zhang</td>
+                  <td>Laptop Stand</td>
+                  <td>$59.50</td>
+                  <td><span class="status-badge pending">Pending</span></td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600">#ORD-7826</td>
+                  <td>Michael Brown</td>
+                  <td>Mechanical Keyboard</td>
+                  <td>$189.00</td>
+                  <td><span class="status-badge delivered">Delivered</span></td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600">#ORD-7825</td>
+                  <td>Olivia Moore</td>
+                  <td>USB-C Hub</td>
+                  <td>$44.99</td>
+                  <td><span class="status-badge cancelled">Cancelled</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Products -->
+      <div class="col-lg-4">
+        <div class="glass-panel fade-in-up delay-6" id="panelTopProducts">
+          <div class="panel-title">
+            <i class="fa-solid fa-fire" style="color:var(--accent-danger)"></i>
+            Top Products
+          </div>
+
+          <div class="product-item">
+            <div class="product-thumb" style="background:rgba(124,58,237,0.15);color:#a78bfa">
+              <i class="fa-solid fa-headphones"></i>
+            </div>
+            <div class="product-info">
+              <div class="product-name">Wireless Headphones</div>
+              <div class="product-category">Electronics</div>
+            </div>
+            <div class="product-sales">
+              <div class="amount">$12.4k</div>
+              <div class="count">584 sold</div>
+            </div>
+          </div>
+
+          <div class="product-item">
+            <div class="product-thumb" style="background:rgba(6,182,212,0.15);color:#22d3ee">
+              <i class="fa-solid fa-clock"></i>
+            </div>
+            <div class="product-info">
+              <div class="product-name">Smart Watch Pro</div>
+              <div class="product-category">Wearables</div>
+            </div>
+            <div class="product-sales">
+              <div class="amount">$9.8k</div>
+              <div class="count">312 sold</div>
+            </div>
+          </div>
+
+          <div class="product-item">
+            <div class="product-thumb" style="background:rgba(16,185,129,0.15);color:#34d399">
+              <i class="fa-solid fa-keyboard"></i>
+            </div>
+            <div class="product-info">
+              <div class="product-name">Mech Keyboard RGB</div>
+              <div class="product-category">Peripherals</div>
+            </div>
+            <div class="product-sales">
+              <div class="amount">$7.2k</div>
+              <div class="count">289 sold</div>
+            </div>
+          </div>
+
+          <div class="product-item">
+            <div class="product-thumb" style="background:rgba(245,158,11,0.15);color:#fbbf24">
+              <i class="fa-solid fa-camera"></i>
+            </div>
+            <div class="product-info">
+              <div class="product-name">4K Webcam Ultra</div>
+              <div class="product-category">Cameras</div>
+            </div>
+            <div class="product-sales">
+              <div class="amount">$5.6k</div>
+              <div class="count">198 sold</div>
+            </div>
+          </div>
+
+          <div class="product-item">
+            <div class="product-thumb" style="background:rgba(59,130,246,0.15);color:#60a5fa">
+              <i class="fa-solid fa-laptop"></i>
+            </div>
+            <div class="product-info">
+              <div class="product-name">Laptop Stand Ergo</div>
+              <div class="product-category">Accessories</div>
+            </div>
+            <div class="product-sales">
+              <div class="amount">$3.1k</div>
+              <div class="count">156 sold</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
